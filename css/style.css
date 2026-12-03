@@ -2017,3 +2017,95 @@
         max-height: 48px !important;
     }
 }
+/* =========================================================
+   手機版修正：防橫向彈出 + 放大中間 AFA Logo
+   ========================================================= */
+html,
+body {
+    max-width: 100vw;
+    overflow-x: hidden;
+}
+
+@media (max-width: 768px) {
+    .site-nav {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        padding: 8px 10px !important;
+        gap: 6px !important;
+    }
+
+    .nav-right {
+        width: 100%;
+        max-width: 100%;
+        box-sizing: border-box;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 6px !important;
+        overflow: hidden;
+    }
+
+    .nav-logos-group {
+        display: flex !important;
+        align-items: center !important;
+        gap: 4px !important;
+        flex: 1 1 auto;
+        min-width: 0;
+        overflow: hidden;
+    }
+
+    .nav-logos-group img {
+        max-width: none !important;
+        flex-shrink: 1;
+        min-width: 0;
+    }
+
+    /* 放大中間 AFA Logo，保持清晰比例 */
+    .nav-mini-logo.afa-logo {
+        height: 44px !important;
+        width: auto !important;
+        min-width: 34px !important;
+        flex-shrink: 0 !important;
+    }
+
+    /* 四個 Host Implementer Logo 稍為收細，讓出空間比 AFA Logo */
+    .nav-mini-logo.host-impl-logo {
+        height: 26px !important;
+        width: auto !important;
+        padding: 2px 4px !important;
+        border-radius: 4px !important;
+    }
+
+    .nav-logo-divider {
+        height: 22px !important;
+        margin: 0 2px !important;
+        flex-shrink: 0 !important;
+    }
+
+    .lang-toggle-btn {
+        flex-shrink: 0 !important;
+        padding: 4px 8px !important;
+        font-size: 0.72rem !important;
+    }
+
+    /* 防止表格、賽程圖或卡片撐闊整頁導致左右彈出 */
+    main,
+    section,
+    .container,
+    .table-responsive,
+    .cyber-table,
+    .leaderboard-section,
+    .hero-banner,
+    .info-container {
+        max-width: 100% !important;
+        box-sizing: border-box;
+    }
+
+    .cyber-table {
+        display: block;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+}
