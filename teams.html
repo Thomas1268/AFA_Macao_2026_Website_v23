@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Competing Teams | 2026 AFA Asia-Pacific Drone Soccer Championship</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .roster-region-block {
+            margin-top: 34px;
+        }
+        .roster-region-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 16px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(0, 210, 255, 0.25);
+        }
+        .roster-region-header img {
+            width: 36px;
+            height: 24px;
+            object-fit: contain;
+            border-radius: 3px;
+            background: rgba(255,255,255,0.05);
+        }
+        .roster-region-header h3 {
+            font-size: 1.25rem;
+            color: #ffffff;
+            letter-spacing: 0.5px;
+            margin: 0;
+        }
+        .roster-region-count {
+            margin-left: auto;
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #00d2ff;
+            background: rgba(0, 210, 255, 0.12);
+            border: 1px solid rgba(0, 210, 255, 0.35);
+            padding: 3px 10px;
+            border-radius: 999px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .roster-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 18px;
+        }
+        .roster-card {
+            background: #131620;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            padding: 20px;
+            transition: border-color 0.25s ease, transform 0.25s ease;
+        }
+        .roster-card:hover {
+            border-color: #00d2ff;
+            transform: translateY(-2px);
+        }
+        .roster-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .roster-team-name {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: #ffffff;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            line-height: 1.3;
+        }
+        .roster-code-badge {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: #00d2ff;
+            background: rgba(0, 210, 255, 0.14);
+            border: 1px solid rgba(0, 210, 255, 0.4);
+            padding: 2px 8px;
+            border-radius: 4px;
+            flex-shrink: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .roster-manager {
+            font-size: 0.85rem;
+            color: #9fb3c8;
+            margin-bottom: 12px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .roster-manager strong {
+            color: #00d2ff;
+        }
+        .roster-pilots-title {
+            font-size: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            color: #888888;
+            margin-bottom: 8px;
+            font-weight: 700;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .roster-pilots-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+        .roster-pilots-list li {
+            font-size: 0.88rem;
+            color: #e2e8f0;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        }
+        .pilot-num {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.08);
+            color: #00d2ff;
+            font-size: 0.72rem;
+            font-weight: 700;
+            flex-shrink: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation Bar -->
+    <nav class="site-nav">
+        <a href="index.html" class="nav-brand" style="text-decoration: none; color: inherit;">
+            <div class="logo-box">AFA</div>
+            <div class="brand-text">
+                <h3>2026 AFA Asia-Pacific</h3>
+                <p>Drone Soccer Championship</p>
+            </div>
+        </a>
+
+        <div class="desktop-nav">
+            <a href="index.html">Home</a>
+            <a href="schedule.html">Schedule</a>
+            <a href="live.html">Live Results</a>
+            <a href="teams.html">Teams</a>
+            <a href="venue.html">Venue</a>
+            <a href="rules.html">Rules</a>
+        </div>
+
+        <div class="nav-right">
+            <div class="nav-logos-group" aria-label="Sanctioning & Host Implementer Logos">
+                <img src="https://lh3.googleusercontent.com/d/1AC8eRhcVtsXzM8GhUIQTrS_3bUAnW9Bg" alt="Airsport Federation of Asia (AFA)" title="Airsport Federation of Asia (AFA)" class="nav-mini-logo afa-logo">
+                <span class="nav-logo-divider" aria-hidden="true"></span>
+                <img src="image/logos/implementers/implementer-01.png" alt="Macao Drone Soccer Association (MDSSA)" title="Macao Drone Soccer Association (MDSSA)" class="nav-mini-logo host-impl-logo">
+                <img src="image/logos/implementers/implementer-02.png" alt="Hong Kong China Drone Sports Association (HKDSA)" title="Hong Kong China Drone Sports Association (HKDSA)" class="nav-mini-logo host-impl-logo">
+                <img src="image/logos/implementers/implementer-03.png" alt="Macao Science Center" title="Macao Science Center" class="nav-mini-logo host-impl-logo">
+                <img src="image/logos/implementers/implementer-04.png" alt="Macao Unmanned Aircraft Systems Education and Research Association" title="Macao Unmanned Aircraft Systems Education and Research Association" class="nav-mini-logo host-impl-logo">
+            </div>
+            <div class="lang-toggle-btn" role="group" aria-label="Language Switcher" title="切換語言 / Switch Language">
+                <span class="lang-opt active" data-lang="en">EN</span>
+                <span class="lang-sep">/</span>
+                <span class="lang-opt" data-lang="zh">繁中</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- COMPETING DELEGATIONS -->
+    <section class="container subpage-spacer" id="teams">
+        <span class="section-tag">Delegations (19 Registered Teams • 7 Countries / Regions)</span>
+        <h2 class="section-title">Participating Countries &amp; Regions</h2>
+        <p class="section-desc">19 registered teams across 7 countries and regions competing in Class F9A-B (3 to 5 registered players per team). Click any delegation card to view its registered teams, or scroll below for the full team and pilot roster.</p>
+        
+        <div class="teams-grid">
+            <div class="team-card" data-region="MACAO, CHINA" onclick="showDelegationInPlace(\'MACAO, CHINA\')" style="cursor:pointer;">
+                <img src="https://flagcdn.com/w320/mo.png" alt="Macao Flag" class="team-flag">
+                <div class="team-info">
+                    <h3>MACAO, CHINA</h3>
+                    <p>Host Delegation • 5 Teams <span style="font-size: 9px; opacity: 0.7; display: block; color: #36aac7;">(Click for details)</span></p>
+                </div>
+            </div>
+
+            <div class="team-card" data-region="CHINA" onclick="showDelegationInPlace(\'CHINA\')" style="cursor:pointer;">
+                <img src="https://flagcdn.com/w320/cn.png" alt="China Flag" class="team-flag">
+                <div class="team-info">
+                    <h3>CHINA</h3>
+                    <p>National Delegation • 4 Teams <span style="font-size: 9px; opacity: 0.7; display: block; color: #36aac7;">(Click for details)</span></p>
+                </div>
+            </div>
+
+            <div class="team-card" data-region="UZBEKISTAN" onclick="showDelegationInPlace(\'UZBEKISTAN\')" style="cursor:pointer;">
+                <img src="https://flagcdn.com/w320/uz.png" alt="Uzbekistan Flag" class="team-flag">
+                <div class="team-info">
+                    <h3>UZBEKISTAN</h3>
+                    <p>National Delegation • 3 Teams <span style="font-size: 9px; opacity: 0.7; display: block; color: #36aac7;">(Click for details)</span></p>
+                </div>
+            </div>
+
+            <div class="team-card" data-region="HONG KONG, CHINA" onclick="showDelegationInPlace(\'HONG KONG, CHINA\')" style="cursor:pointer;">
+                <img src="https://flagcdn.com/w320/hk.png" alt="Hong Kong Flag" class="team-flag">
+                <div class="team-info">
+                    <h3>HONG KONG, CHINA</h3>
+                    <p>Regional Delegation • 2 Teams <span style="font-size: 9px; opacity: 0.7; display: block; color: #36aac7;">(Click for details)</span></p>
+                </div>
+            </div>
+
+            <div class="team-card" data-region="CHINESE TAIPEI" onclick="showDelegationInPlace(\'CHINESE TAIPEI\')" style="cursor:pointer;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Chinese_Taipei_for_Olympic_Games.svg/3840px-Flag_of_Chinese_Taipei_for_Olympic_Games.svg.png" alt="Chinese Taipei Flag" class="team-flag">
+                <div class="team-info">
+                    <h3>CHINESE TAIPEI</h3>
+                    <p>Regional Delegation • 2 Teams <span style="font-size: 9px; opacity: 0.7; display: block; color: #36aac7;">(Click for details)</span></p>
+                </div>
+            </div>
+
+            <div class="team-card" data-region="REPUBLIC OF KOREA" onclick="showDelegationInPlace(\'REPUBLIC OF KOREA\')" style="cursor:pointer;">
+                <img src="https://flagcdn.com/w320/kr.png" alt="South Korea Flag" class="team-flag">
+                <div class="team-info">
+                    <h3>REPUBLIC OF KOREA</h3>
+                    <p>National Delegation • 2 Teams <span style="font-size: 9px; opacity: 0.7; display: block; color: #36aac7;">(Click for details)</span></p>
+                </div>
+            </div>
+
+            <div class="team-card" data-region="AUSTRALIA" onclick="showDelegationInPlace(\'AUSTRALIA\')" style="cursor:pointer;">
+                <img src="https://flagcdn.com/w320/au.png" alt="Australia Flag" class="team-flag">
+                <div class="team-info">
+                    <h3>AUSTRALIA</h3>
+                    <p>National Delegation • 1 Team <span style="font-size: 9px; opacity: 0.7; display: block; color: #36aac7;">(Click for details)</span></p>
+                </div>
+            </div>
+        </div>
+
+        <!-- FULL REGISTERED TEAMS & PILOT ROSTERS -->
+         
+        <div id="active-delegation-view" style="display:none; margin-top: 12px;">
+<div id="delegation-switch-pills" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:20px;">
+<button type="button" onclick="resetDelegationsGrid()" style="padding:7px 13px; border-radius:8px; border:1px solid rgba(255,255,255,0.28); background:rgba(255,255,255,0.08); color:#ffffff; font-size:0.82rem; font-weight:700; cursor:pointer;">← All Countries</button>
+<button type="button" class="delegation-pill-btn" data-region="MACAO, CHINA" onclick="showDelegationInPlace('MACAO, CHINA')" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(0,210,255,0.35); background:rgba(19,22,32,0.9); color:#e2e8f0; font-size:0.82rem; font-weight:700; cursor:pointer;">MACAO, CHINA</button>
+<button type="button" class="delegation-pill-btn" data-region="CHINA" onclick="showDelegationInPlace('CHINA')" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(0,210,255,0.35); background:rgba(19,22,32,0.9); color:#e2e8f0; font-size:0.82rem; font-weight:700; cursor:pointer;">CHINA</button>
+<button type="button" class="delegation-pill-btn" data-region="UZBEKISTAN" onclick="showDelegationInPlace('UZBEKISTAN')" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(0,210,255,0.35); background:rgba(19,22,32,0.9); color:#e2e8f0; font-size:0.82rem; font-weight:700; cursor:pointer;">UZBEKISTAN</button>
+<button type="button" class="delegation-pill-btn" data-region="HONG KONG, CHINA" onclick="showDelegationInPlace('HONG KONG, CHINA')" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(0,210,255,0.35); background:rgba(19,22,32,0.9); color:#e2e8f0; font-size:0.82rem; font-weight:700; cursor:pointer;">HONG KONG, CHINA</button>
+<button type="button" class="delegation-pill-btn" data-region="CHINESE TAIPEI" onclick="showDelegationInPlace('CHINESE TAIPEI')" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(0,210,255,0.35); background:rgba(19,22,32,0.9); color:#e2e8f0; font-size:0.82rem; font-weight:700; cursor:pointer;">CHINESE TAIPEI</button>
+<button type="button" class="delegation-pill-btn" data-region="REPUBLIC OF KOREA" onclick="showDelegationInPlace('REPUBLIC OF KOREA')" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(0,210,255,0.35); background:rgba(19,22,32,0.9); color:#e2e8f0; font-size:0.82rem; font-weight:700; cursor:pointer;">REPUBLIC OF KOREA</button>
+<button type="button" class="delegation-pill-btn" data-region="AUSTRALIA" onclick="showDelegationInPlace('AUSTRALIA')" style="padding:7px 12px; border-radius:8px; border:1px solid rgba(0,210,255,0.35); background:rgba(19,22,32,0.9); color:#e2e8f0; font-size:0.82rem; font-weight:700; cursor:pointer;">AUSTRALIA</button>
+</div>
+<div class="roster-region-panel" data-region-panel="MACAO, CHINA" style="display:none;">
+<div class="roster-region-block">
+                <div class="roster-region-header">
+                    <img src="https://flagcdn.com/w320/mo.png" alt="Macao Flag">
+                    <h3>MACAO, CHINA</h3>
+                    <span class="roster-region-count">5 Teams</span>
+                </div>
+                <div class="roster-cards-grid">
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">MACAU TEAM 1</div>
+                            <span class="roster-code-badge">MAC-1</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> Duong Chi Quy Andy</div>
+                        <div class="roster-pilots-title">Registered Pilots (5)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>Leong Ka Him</li>
+                            <li><span class="pilot-num">2</span>Liang Yun Hao</li>
+                            <li><span class="pilot-num">3</span>Ng Man Weng</li>
+                            <li><span class="pilot-num">4</span>De Assis Enide Ilaria</li>
+                            <li><span class="pilot-num">5</span>Duong Chi Quy Andy</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">TO</div>
+                            <span class="roster-code-badge">MAC-2</span>
+                        </div>
+                        <div class="roster-manager"><strong>Delegation:</strong> Macao, China</div>
+                        <div class="roster-pilots-title">Registered Pilots (5)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>許賢</li>
+                            <li><span class="pilot-num">2</span>黎殷銘</li>
+                            <li><span class="pilot-num">3</span>吳奕恩</li>
+                            <li><span class="pilot-num">4</span>飛嘉濤</li>
+                            <li><span class="pilot-num">5</span>梁曉晴</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">S2F</div>
+                            <span class="roster-code-badge">MAC-3</span>
+                        </div>
+                        <div class="roster-manager"><strong>Delegation:</strong> Macao, China</div>
+                        <div class="roster-pilots-title">Registered Pilots (5)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>趙文灤</li>
+                            <li><span class="pilot-num">2</span>葉柏豪</li>
+                            <li><span class="pilot-num">3</span>鄧正謙</li>
+                            <li><span class="pilot-num">4</span>黃天譽</li>
+                            <li><span class="pilot-num">5</span>陳昊廷</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">SkyDrift</div>
+                            <span class="roster-code-badge">MAC-4</span>
+                        </div>
+                        <div class="roster-manager"><strong>Delegation:</strong> Macao, China</div>
+                        <div class="roster-pilots-title">Registered Pilots (3)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>何鎧汶</li>
+                            <li><span class="pilot-num">2</span>黃浠凱</li>
+                            <li><span class="pilot-num">3</span>蕭駿壹</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">CHOI KOU Drone</div>
+                            <span class="roster-code-badge">MAC-5</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> KA KUN WONG</div>
+                        <div class="roster-pilots-title">Registered Pilots (5)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>Hon U Wong</li>
+                            <li><span class="pilot-num">2</span>Teng Lei Leong</li>
+                            <li><span class="pilot-num">3</span>U Tong Ng</li>
+                            <li><span class="pilot-num">4</span>Hou In Lou</li>
+                            <li><span class="pilot-num">5</span>Hou In Chiang</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+</div>
+<div class="roster-region-panel" data-region-panel="CHINA" style="display:none;">
+<div class="roster-region-block">
+                <div class="roster-region-header">
+                    <img src="https://flagcdn.com/w320/cn.png" alt="China Flag">
+                    <h3>CHINA</h3>
+                    <span class="roster-region-count">4 Teams</span>
+                </div>
+                <div class="roster-cards-grid">
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">AIVIANG广州体育学院</div>
+                            <span class="roster-code-badge">CHN-1</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> 贺圣玉 • Guangzhou, Guangdong</div>
+                        <div class="roster-pilots-title">Registered Pilots (4)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>符幼荣</li>
+                            <li><span class="pilot-num">2</span>羊俊隆</li>
+                            <li><span class="pilot-num">3</span>张锦海</li>
+                            <li><span class="pilot-num">4</span>贺旭博</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">MiniSky Bruin东莞长安小飛熊</div>
+                            <span class="roster-code-badge">CHN-2</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> 林熠华 • Dongguan, Guangdong</div>
+                        <div class="roster-pilots-title">Registered Pilots (4)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>李依柔</li>
+                            <li><span class="pilot-num">2</span>陈熹</li>
+                            <li><span class="pilot-num">3</span>唐艺轩</li>
+                            <li><span class="pilot-num">4</span>林熠华</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">ShenWings Team深翼战队</div>
+                            <span class="roster-code-badge">CHN-3</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> 林澤彬 • Shenzhen</div>
+                        <div class="roster-pilots-title">Registered Pilots (5)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>余乐儿</li>
+                            <li><span class="pilot-num">2</span>黄宣茗</li>
+                            <li><span class="pilot-num">3</span>李鲸海</li>
+                            <li><span class="pilot-num">4</span>曾星</li>
+                            <li><span class="pilot-num">5</span>林泽斌</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">AOSITA深圳奥思塔</div>
+                            <span class="roster-code-badge">CHN-4</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> 潘凤萍 • Shenzhen</div>
+                        <div class="roster-pilots-title">Registered Pilots (5)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>王俊淇</li>
+                            <li><span class="pilot-num">2</span>洪政腾</li>
+                            <li><span class="pilot-num">3</span>叶晨烯</li>
+                            <li><span class="pilot-num">4</span>陈泳升</li>
+                            <li><span class="pilot-num">5</span>谭略文</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+</div>
+<div class="roster-region-panel" data-region-panel="UZBEKISTAN" style="display:none;">
+<div class="roster-region-block">
+                <div class="roster-region-header">
+                    <img src="https://flagcdn.com/w320/uz.png" alt="Uzbekistan Flag">
+                    <h3>UZBEKISTAN</h3>
+                    <span class="roster-region-count">3 Teams</span>
+                </div>
+                <div class="roster-cards-grid">
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">Office for Supporting Youth Innovative Initiatives</div>
+                            <span class="roster-code-badge">UZB-1</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> Fotima Mannopova</div>
+                        <div class="roster-pilots-title">Registered Pilots (5)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>Abdullaeva Latofatbonu</li>
+                            <li><span class="pilot-num">2</span>Kobilov Muhammadsolih</li>
+                            <li><span class="pilot-num">3</span>Karimov Muhammadaziz</li>
+                            <li><span class="pilot-num">4</span>Rakhimov Javokhir</li>
+                            <li><span class="pilot-num">5</span>Umaralieva Shahinabonu</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">Uzbekistan Team 2</div>
+                            <span class="roster-code-badge">UZB-2</span>
+                        </div>
+                        <div class="roster-manager"><strong>Delegation:</strong> Uzbekistan</div>
+                        <div class="roster-pilots-title">Registered Pilots</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">•</span>Roster Confirmed at Official Check-In</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">Uzbekistan Team 3</div>
+                            <span class="roster-code-badge">UZB-3</span>
+                        </div>
+                        <div class="roster-manager"><strong>Delegation:</strong> Uzbekistan</div>
+                        <div class="roster-pilots-title">Registered Pilots</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">•</span>Roster Confirmed at Official Check-In</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+</div>
+<div class="roster-region-panel" data-region-panel="HONG KONG, CHINA" style="display:none;">
+<div class="roster-region-block">
+                <div class="roster-region-header">
+                    <img src="https://flagcdn.com/w320/hk.png" alt="Hong Kong Flag">
+                    <h3>HONG KONG, CHINA</h3>
+                    <span class="roster-region-count">2 Teams</span>
+                </div>
+                <div class="roster-cards-grid">
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">Hong Kong Team 1</div>
+                            <span class="roster-code-badge">HKG-1</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> Pak Chuen, YU</div>
+                        <div class="roster-pilots-title">Registered Pilots (4)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>Hung Yu, LI</li>
+                            <li><span class="pilot-num">2</span>Hiu Man, HE</li>
+                            <li><span class="pilot-num">3</span>Jing Hao, QIU</li>
+                            <li><span class="pilot-num">4</span>Sin Yu, OU</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">Hong Kong Team 2</div>
+                            <span class="roster-code-badge">HKG-2</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> Chun Ting, YAU</div>
+                        <div class="roster-pilots-title">Registered Pilots (4)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>Chun Ting, YAU</li>
+                            <li><span class="pilot-num">2</span>Yu Chak, LAM</li>
+                            <li><span class="pilot-num">3</span>Wing Hin, LEUNG</li>
+                            <li><span class="pilot-num">4</span>Alan, LO</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+</div>
+<div class="roster-region-panel" data-region-panel="CHINESE TAIPEI" style="display:none;">
+<div class="roster-region-block">
+                <div class="roster-region-header">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/b/b7/Flag_of_Chinese_Taipei_for_Olympic_Games.svg/3840px-Flag_of_Chinese_Taipei_for_Olympic_Games.svg.png" alt="Chinese Taipei Flag">
+                    <h3>CHINESE TAIPEI</h3>
+                    <span class="roster-region-count">2 Teams</span>
+                </div>
+                <div class="roster-cards-grid">
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">TPE~JQK</div>
+                            <span class="roster-code-badge">TPE-1</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> Celine-HSIN</div>
+                        <div class="roster-pilots-title">Registered Pilots (4)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>HUANG, Shin-En</li>
+                            <li><span class="pilot-num">2</span>HUANG, Shin-Chuem</li>
+                            <li><span class="pilot-num">3</span>CHANG, Yung-Chia</li>
+                            <li><span class="pilot-num">4</span>HUANG, Yung-Li</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">TPE~TCY</div>
+                            <span class="roster-code-badge">TPE-2</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> CELINE~HSIN</div>
+                        <div class="roster-pilots-title">Registered Pilots (5)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>CHIU, Shin-Yu</li>
+                            <li><span class="pilot-num">2</span>SHIN, Tai-Yu</li>
+                            <li><span class="pilot-num">3</span>CHIU, Shin-An</li>
+                            <li><span class="pilot-num">4</span>TSENG, Wei-Po</li>
+                            <li><span class="pilot-num">5</span>HSU, Wei-Ting</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+</div>
+<div class="roster-region-panel" data-region-panel="REPUBLIC OF KOREA" style="display:none;">
+<div class="roster-region-block">
+                <div class="roster-region-header">
+                    <img src="https://flagcdn.com/w320/kr.png" alt="South Korea Flag">
+                    <h3>REPUBLIC OF KOREA</h3>
+                    <span class="roster-region-count">2 Teams</span>
+                </div>
+                <div class="roster-cards-grid">
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">Team Korea Narsha</div>
+                            <span class="roster-code-badge">KOR-1</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> YongKu HWANG</div>
+                        <div class="roster-pilots-title">Registered Pilots (4)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>SeongUk PARK</li>
+                            <li><span class="pilot-num">2</span>HyeonWoo HWANG</li>
+                            <li><span class="pilot-num">3</span>JunGi JEONG</li>
+                            <li><span class="pilot-num">4</span>EunGoo HWANG</li>
+                        </ul>
+                    </div>
+
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">Team Korea Gwangju</div>
+                            <span class="roster-code-badge">KOR-2</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> MinJun PARK</div>
+                        <div class="roster-pilots-title">Registered Pilots (5)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>JunSeo HWANG</li>
+                            <li><span class="pilot-num">2</span>DoDam KIM</li>
+                            <li><span class="pilot-num">3</span>DoYul KIM</li>
+                            <li><span class="pilot-num">4</span>SangHun BAE</li>
+                            <li><span class="pilot-num">5</span>GiSu HAN</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+</div>
+<div class="roster-region-panel" data-region-panel="AUSTRALIA" style="display:none;">
+<div class="roster-region-block">
+                <div class="roster-region-header">
+                    <img src="https://flagcdn.com/w320/au.png" alt="Australia Flag">
+                    <h3>AUSTRALIA</h3>
+                    <span class="roster-region-count">1 Team</span>
+                </div>
+                <div class="roster-cards-grid">
+                    <div class="roster-card">
+                        <div class="roster-card-top">
+                            <div class="roster-team-name">Australia Team 1</div>
+                            <span class="roster-code-badge">AUS-1</span>
+                        </div>
+                        <div class="roster-manager"><strong>Team Manager:</strong> Selina Luo</div>
+                        <div class="roster-pilots-title">Registered Pilots (4)</div>
+                        <ul class="roster-pilots-list">
+                            <li><span class="pilot-num">1</span>Nichola Xin De Ye</li>
+                            <li><span class="pilot-num">2</span>Jasmine SY Ma</li>
+                            <li><span class="pilot-num">3</span>Margaret Peixuan Ko</li>
+                            <li><span class="pilot-num">4</span>James Barratt</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+</div>
+</div>
+
+    </section>
+
+<!-- Footer Section -->
+    <footer style="background-color: #121212; border-top: 1px solid #222222; padding: 60px 20px 20px; color: #ffffff; font-family: sans-serif; position: relative; z-index: 10000;">
+        <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 40px; margin-bottom: 40px;">
+            
+            <!-- Column 1: Organising Bodies & About -->
+            <div style="flex: 2; min-width: 300px;">
+              <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 25px;">
+                <div style="background-color: #ffffff; color: #000000; font-weight: 800; padding: 10px 15px; border-radius: 4px; font-size: 1.2rem; line-height: 1; flex-shrink: 0;">
+                    AFA
+                </div>
+                <h2 style="margin: 0; color: #ffffff; font-size: 1.5rem; line-height: 1.2;">
+                    2026 AFA Asia-Pacific Drone Soccer Championship
+                </h2>
+              </div>
+
+              <p style="color: #aaaaaa; line-height: 1.7; font-size: 0.96rem; text-align: justify; margin: 0;">
+                Sanctioned and organised by the Airsport Federation of Asia (AFA), and implemented by the Macao Drone Soccer Association (MDSSA), Hong Kong China Drone Sports Association (HKDSA), Macao Science Center, and Macao Unmanned Aircraft Systems Education and Research Association (Associação de Educação e Pesquisa de Sistema UAV de Macau). Bringing together top Asia-Pacific and invited international teams under FAI Class F9A-B regulations.
+              </p>
+            </div>
+
+            <!-- Column 2: Explore & Contact -->
+            <div style="flex: 1; min-width: 160px;">
+                <h4 style="color: #888888; letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 20px; text-transform: uppercase;">Explore</h4>
+                <ul style="list-style: none; padding: 0; margin: 0; line-height: 2.2;">
+                    <li><a href="schedule.html" style="color: #dddddd; text-decoration: none; transition: color 0.3s;">Event Schedule</a></li>
+                    <li><a href="live.html" style="color: #dddddd; text-decoration: none; transition: color 0.3s;">Live Leaderboard</a></li>
+                    <li><a href="teams.html" style="color: #dddddd; text-decoration: none; transition: color 0.3s;">Teams &amp; Officials</a></li>
+                    <li><a href="venue.html" style="color: #dddddd; text-decoration: none; transition: color 0.3s;">The Venue</a></li>
+                    <li><a href="rules.html" style="color: #dddddd; text-decoration: none; transition: color 0.3s;">Regulations &amp; Bulletin</a></li>
+                </ul>
+                
+                <h4 style="color: #888888; letter-spacing: 2px; font-size: 0.85rem; margin-top: 28px; margin-bottom: 12px; text-transform: uppercase;">Secretariat Contact</h4>
+                <div style="font-size: 0.9rem; color: #cccccc; line-height: 1.7;">
+                    <div>Macao Drone Soccer Association</div>
+                    <div>Contact: Ms. Susanna Lai (黎小姐)</div>
+                    <div>Tel: <a href="tel:+85366977577" style="color: #00d2ff; text-decoration: none;">+853 6697 7577</a></div>
+                    <div>Email: <a href="mailto:info@macaudronesoccer.org" style="color: #00d2ff; text-decoration: none;">info@macaudronesoccer.org</a></div>
+                </div>
+            </div>
+
+            <!-- Column 3: Event Info -->
+            <div style="flex: 1; min-width: 250px;">
+                <h4 style="color: #888888; letter-spacing: 2px; font-size: 0.85rem; margin-bottom: 25px; text-transform: uppercase;">Event</h4>
+                
+                <div style="display: flex; align-items: flex-start; gap: 15px; margin-bottom: 20px;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: #cccccc; flex-shrink: 0;">
+                        <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="16" y1="2" x2="16" y2="6"></line>
+                        <line x1="8" y1="2" x2="8" y2="6"></line>
+                        <line x1="3" y1="10" x2="21" y2="10"></line>
+                        <circle cx="7" cy="14" r="1" fill="currentColor"></circle>
+                        <circle cx="12" cy="14" r="1" fill="currentColor"></circle>
+                        <circle cx="17" cy="14" r="1" fill="currentColor"></circle>
+                    </svg>
+                    <span style="font-size: 1.05rem; color: #dddddd; font-weight: 300;">8–10 December, 2026<br><small style="color:#888;">(Registration &amp; Practice: 7 Dec)</small></span>
+                </div>
+                
+                <div style="display: flex; align-items: flex-start; gap: 15px;">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" style="color: #cccccc; flex-shrink: 0;">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
+                        <circle cx="12" cy="10" r="3"></circle>
+                    </svg>
+                    <span style="font-size: 1.05rem; color: #dddddd; font-weight: 300;">Convention Centre, Macao Science Center<br><small style="color:#888;">Avenida Dr. Sun Yat-sen, Macao, China</small></span>
+                </div>
+            </div>
+        </div>
+
+        <div style="max-width: 1200px; margin: 0 auto; border-top: 1px solid #222222; padding-top: 25px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; font-size: 0.8rem; color: #666666;">
+            <div>&copy; 2026 AFA Asia-Pacific Drone Soccer Championship Organising Committee. All rights reserved.</div>
+        </div>
+    </footer>
+    <script src="js/i18n.js"></script>
+    <script src="js/main.js"></script>
+
+<script>
+function showDelegationInPlace(regionName) {
+    const grid = document.querySelector('.teams-grid');
+    const activeView = document.getElementById('active-delegation-view');
+    const panels = document.querySelectorAll('.roster-region-panel');
+    const pills = document.querySelectorAll('.delegation-pill-btn');
+
+    if (grid) grid.style.display = 'none';
+    if (activeView) activeView.style.display = 'block';
+
+    panels.forEach(panel => {
+        panel.style.display = (panel.dataset.regionPanel === regionName) ? 'block' : 'none';
+    });
+
+    pills.forEach(pill => {
+        const isCurrent = pill.dataset.region === regionName;
+        pill.style.background = isCurrent ? 'rgba(0, 210, 255, 0.22)' : 'rgba(19, 22, 32, 0.9)';
+        pill.style.borderColor = isCurrent ? '#00d2ff' : 'rgba(0, 210, 255, 0.35)';
+        pill.style.color = isCurrent ? '#ffffff' : '#cbd5e1';
+    });
+}
+
+function resetDelegationsGrid() {
+    const grid = document.querySelector('.teams-grid');
+    const activeView = document.getElementById('active-delegation-view');
+    if (activeView) activeView.style.display = 'none';
+    if (grid) grid.style.display = '';
+}
+
+document.addEventListener('DOMContentLoaded', function () {
+    document.querySelectorAll('.teams-grid .team-card').forEach(function (card) {
+        card.addEventListener('click', function () {
+            const region = card.getAttribute('data-region');
+            if (region) showDelegationInPlace(region);
+        });
+    });
+});
+</script>
+
+</body>
+</html>
