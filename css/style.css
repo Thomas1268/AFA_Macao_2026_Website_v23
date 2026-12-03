@@ -2055,3 +2055,23 @@
         min-width: 0 !important;
     }
 }
+
+/* =========================================================
+   手機版放大首頁主視覺 AFA Logo（.header-logo）
+   ========================================================= */
+@media (max-width: 768px) {
+    .hero-header-box {
+        align-items: center !important;
+        text-align: center !important;
+    }
+
+    .header-logo {
+        height: 120px !important;
+        min-height: 120px !important;
+        width: auto !important;
+        max-width: 240px !important;
+        margin: 0 auto 6px auto !important;
+        display: block !important;
+        object-fit: contain !important;
+    }
+}
