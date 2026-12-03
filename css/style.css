@@ -2018,98 +2018,40 @@
     }
 }
 /* =========================================================
-   手機版完整修正：不 Cutoff、可正常捲動、AFA Logo 夠大
+   Live Results 頁面手機版修正：防撐出、防裁切
    ========================================================= */
-html {
-    overflow-x: clip;
-}
-
-body {
-    max-width: 100%;
-    overflow-x: clip;
-}
-
 @media (max-width: 768px) {
-    .site-nav {
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-        padding: 8px 10px !important;
-        gap: 6px !important;
-    }
-
-    .nav-right {
-        width: 100%;
-        max-width: 100%;
-        box-sizing: border-box;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        gap: 6px !important;
-    }
-
-    /* 唔用 overflow: hidden 硬切，改為用比例分配寬度 */
-    .nav-logos-group {
-        display: flex !important;
-        align-items: center !important;
-        gap: 4px !important;
-        flex: 1 1 auto;
-        min-width: 0;
-        overflow: visible !important;
-    }
-
-    /* 放大 AFA Logo */
-    .nav-mini-logo.afa-logo {
-        height: 48px !important;
-        min-height: 48px !important;
-        width: auto !important;
-        min-width: 36px !important;
-        flex-shrink: 0 !important;
-        object-fit: contain !important;
-    }
-
-    /* 4 個 Host Implementer Logo 收細至 fit 晒一行，唔會頂爆 */
-    .nav-mini-logo.host-impl-logo {
-        height: 22px !important;
-        min-height: 22px !important;
-        width: auto !important;
-        max-width: 34px !important;
-        padding: 2px 3px !important;
-        border-radius: 4px !important;
-        flex-shrink: 1 !important;
-        object-fit: contain !important;
-    }
-
-    .nav-logo-divider {
-        height: 20px !important;
-        margin: 0 2px !important;
-        flex-shrink: 0 !important;
-    }
-
-    .lang-toggle-btn {
-        flex-shrink: 0 !important;
-        padding: 4px 8px !important;
-        font-size: 0.72rem !important;
-    }
-
-    /* 表格同積分榜喺框內橫向捲動，唔會成個頁面 cutoff */
-    main,
-    section,
-    .container,
+    #live-results,
+    #live-results .container,
+    #group-stage-section,
+    .tech-groups-wrapper,
+    .tech-group-card,
     .leaderboard-section,
-    .hero-banner,
-    .info-container {
+    .leaderboard-grid,
+    .table-card {
+        width: 100% !important;
         max-width: 100% !important;
-        box-sizing: border-box;
+        min-width: 0 !important;
+        box-sizing: border-box !important;
     }
 
-    .cyber-table,
-    .prize-table,
+    .tech-groups-wrapper,
+    .leaderboard-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 14px !important;
+    }
+
+    .tech-group-card,
+    .table-card,
     .table-responsive {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        overflow-x: auto;
-        -webkit-overflow-scrolling: touch;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+
+    #live-results iframe {
+        width: 100% !important;
+        max-width: 100% !important;
+        min-width: 0 !important;
     }
 }
