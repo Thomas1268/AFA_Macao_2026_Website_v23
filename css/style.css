@@ -2075,3 +2075,30 @@
         object-fit: contain !important;
     }
 }
+
+/* =========================================================
+   手機版 PDF 預覽可滑動與防裁切修正
+   ========================================================= */
+@media (max-width: 768px) {
+    .pdf-preview-box,
+    .doc-preview-container,
+    .pdf-viewer-wrap {
+        width: 100% !important;
+        max-width: 100% !important;
+        max-height: 72vh !important;
+        overflow: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+        box-sizing: border-box !important;
+    }
+
+    .pdf-preview-box iframe,
+    .pdf-preview-box embed,
+    .doc-preview-container iframe,
+    .doc-preview-container embed,
+    .pdf-viewer-wrap iframe,
+    .pdf-viewer-wrap embed {
+        width: 100% !important;
+        min-height: 68vh !important;
+        border: 0 !important;
+    }
+}

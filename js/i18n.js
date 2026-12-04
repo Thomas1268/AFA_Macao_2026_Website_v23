@@ -460,7 +460,7 @@
             '.doc-card h3', '.doc-card p', '.doc-card > span',
             'a.btn-register', 'a.btn-outline',
             'footer h2', 'footer h4', 'footer p', 'footer li a',
-            'footer div', 'footer span'
+            'footer div', 'footer span','.pdf-accordion-header', '.pdf-accordion-body p', '.doc-card div', '.doc-card li', 'main p', 'main h2', 'main h3', 'main h4'
         ];
 
         const seen = new Set(trackedNodes.map(n => n.el));
@@ -532,3 +532,14 @@
         });
     });
 })();
+document.addEventListener('click', function () {
+    setTimeout(function () {
+        var currentLang = 'en';
+        try {
+            currentLang = localStorage.getItem('afa_macao_2026_lang') || 'en';
+        } catch (e) {}
+        if (currentLang === 'zh' && typeof window.toggleSiteLanguage === 'function') {
+            window.toggleSiteLanguage('zh');
+        }
+    }, 60);
+});
