@@ -618,3 +618,49 @@ document.addEventListener('click', function () {
         }
     });
 })();
+
+(function () {
+    const VENUE_ROUTES_MAP = {
+        "Public Bus: Take Bus AP1 to Outer Harbour Ferry Terminal stop (M239/1, Lane B), then transfer to Bus 3A (towards Ponte e Horta Terminal), 12, 17S, or 60 to Macau Science Center.":
+            "公共交通巴士：乘搭 <strong>AP1</strong> 路線巴士至外港碼頭站（M239/1，B 車道），再轉乘 <strong>3A</strong>（往司打口總站方向）、<strong>12</strong>、<strong>17S</strong> 或 <strong>60</strong> 路線巴士前往澳門科學館。",
+        "Public Bus: Take Bus 102 to Outer Harbour Ferry Terminal stop (M239/2, Lane B), then transfer to Bus 3A, 12, 17S, or 60 to Macau Science Center.":
+            "公共交通巴士：乘搭 <strong>102</strong> 路線巴士至外港碼頭站（M239/2，B 車道），再轉乘 <strong>3A</strong>、<strong>12</strong>、<strong>17S</strong> 或 <strong>60</strong> 路線巴士前往澳門科學館。",
+        "Direct Bus 3A: Board at Portas do Cerco Terminal (Lane E, M1/4) towards Ponte e Horta Terminal directly to Macau Science Center.":
+            "直達巴士 <strong>3A</strong>：於關閘總站（E 車道，M1/4）乘搭往司打口總站方向路線，直達澳門科學館。",
+        "Direct Bus 17S: Board at Portas do Cerco Terminal (Lane A, M1/18) directly to Macau Science Center.":
+            "直達巴士 <strong>17S</strong>：於關閘總站（A 車道，M1/18）乘搭路線，直達澳門科學館。",
+        "Public Bus Option 1: Take Bus 102 from Hengqin Port (T560/6) to Grand Lisboa Hotel (M69/2), transfer to Bus 3A or 8 to Avenida Dr. Sun Yat-sen / Sands (M259), walk ~458 m.":
+            "公共交通巴士方案 1：由橫琴口岸站（T560/6）乘搭 <strong>102</strong> 路線巴士至葡京酒店站（M69/2），轉乘 <strong>3A</strong> 或 <strong>8</strong> 路線巴士至孫逸仙大馬路／金沙站（M259），步行約 458 公尺。",
+        "Public Bus Option 2: Take Bus 102 to Hotel Presidente (M159), transfer to Bus 12 directly to Macau Science Center stop (M266).":
+            "公共交通巴士方案 2：乘搭 <strong>102</strong> 路線巴士至總統酒店站（M159），轉乘 <strong>12</strong> 路線巴士直達澳門科學館站（M266）。"
+    };
+
+    function norm(s) {
+        return (s || "").replace(/\s+/g, " ").trim();
+    }
+
+    function applyVenueRoutesZh() {
+        var lang = "en";
+        try {
+            lang = localStorage.getItem("afa_macao_2026_lang") || "en";
+        } catch (e) {}
+        if (lang !== "zh") return;
+
+        document.querySelectorAll("li").forEach(function (li) {
+            var key = norm(li.textContent);
+            if (VENUE_ROUTES_MAP[key]) {
+                li.innerHTML = VENUE_ROUTES_MAP[key];
+            }
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(applyVenueRoutesZh, 120);
+    });
+
+    document.addEventListener("click", function (e) {
+        if (e.target.closest(".lang-toggle-btn")) {
+            setTimeout(applyVenueRoutesZh, 120);
+        }
+    });
+})();
