@@ -2102,3 +2102,13 @@
         border: 0 !important;
     }
 }
+
+@media (max-width: 768px) {
+    .pdf-embed-frame {
+        height: 460px !important;
+        max-height: 60vh !important;
+        width: 100% !important;
+        touch-action: pan-y pan-x pinch-zoom !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+}

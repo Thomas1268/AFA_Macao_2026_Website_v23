@@ -349,6 +349,22 @@
         [/Winner of Third-Place Play-Off \+ AFA Medals/g, "季軍戰勝方 + AFA 獎牌"],
         [/Runner-Up of Third-Place Play-Off/g, "季軍戰負方"],
         [/Quarter-Finalists \(no 5th–8th play-offs held\)/g, "八強止步隊伍（不設 5–8 名排位賽）"]
+
+        "Official Championship Documents (Direct View & Download)": "官方錦標賽文件（線上瀏覽及下載）",
+        "Click to open in browser or download the three official championship PDF documents directly.": "點擊於瀏覽器開啟或直接下載三份官方錦標賽 PDF 文件。",
+        "Document 01 • Core Regulations": "文件 01 • 核心競賽規程",
+        "Document 02 • Bulletin 1": "文件 02 • 第 1 號公告",
+        "Document 03 • Bulletin 2": "文件 03 • 第 2 號公告",
+        "Competition Regulations and Participation Guide (2026 Edition V2)": "《競賽規程及參賽指南（2026 年第二版 V2）》",
+        "2026 AFA Macao Bulletin 1 (Revised)": "《2026 AFA 澳門第 1 號公告（修訂版）》",
+        "2026 AFA Bulletin 2 (r1.2)": "《2026 AFA 第 2 號公告（r1.2）》",
+        "Effective 24 November 2026 (EN). Full official competition regulations, eligibility, team composition, match system, technical rules, and participation guide.": "2026 年 11 月 24 日生效（英文版）。完整官方競賽規程、參賽資格、隊伍編制、賽制安排、技術規則及參賽指南。",
+        "September 2026. Event overview, sanctioning & host organisations, FAI Class F9A-B eligibility, SAMS preliminary entry, and general event framework.": "2026 年 9 月發布。賽事概覽、認可及主辦／承辦機構、FAI F9A-B 級別參賽資格、SAMS 初步報名及整體賽事框架。",
+        "November 2026. Updated competition format, participating delegations (19 registered teams), provisional daily schedule, and operational notices.": "2026 年 11 月更新。涵蓋最新賽制安排、參賽代表團（共 19 支已報名隊伍）、暫定每日賽程及賽事運作公告。",
+        "Online Document Preview": "線上文件預覽",
+        "📄 1. Competition Regulations and Participation Guide (2026 Edition V2)": "📄 1. 《競賽規程及參賽指南（2026 年第二版 V2）》",
+        "📄 2. 2026 AFA Macao Bulletin 1 (Revised)": "📄 2. 《2026 AFA 澳門第 1 號公告（修訂版）》",
+        "📄 3. 2026 AFA Bulletin 2 (r1.2)": "📄 3. 《2026 AFA 第 2 號公告（r1.2）》"
     ];
 
     const trackedNodes = [];
