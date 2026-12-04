@@ -2112,3 +2112,6 @@
         -webkit-overflow-scrolling: touch !important;
     }
 }
+.day-header h3 {
+    text-transform: none !important;
+}

@@ -305,7 +305,13 @@
         "Online Document Preview": "線上文件預覽",
         "📄 1. Competition Regulations and Participation Guide (2026 Edition V2)": "📄 1. 《競賽規程及參賽指南（2026 年第二版 V2）》",
         "📄 2. 2026 AFA Macao Bulletin 1 (Revised)": "📄 2. 《2026 AFA 澳門第 1 號公告（修訂版）》",
-        "📄 3. 2026 AFA Bulletin 2 (r1.2)": "📄 3. 《2026 AFA 第 2 號公告（r1.2）》"
+        "📄 3. 2026 AFA Bulletin 2 (r1.2)": "📄 3. 《2026 AFA 第 2 號公告（r1.2）》",
+        "Conducted under FAI Sporting Code Section 4, Volume F9 (Drone Sport) 2026 Edition 2 and the 2026 AFA Asia-Pacific Drone Soccer Championship Competition Regulations (V2).": "依據國際航聯（FAI）運動典則第 4 編 F9 卷（無人機運動）2026 年第 2 版及《2026 AFA 亞太區無人機足球錦標賽競賽規程（V2）》執行。",
+        "Official Championship Documents (Direct View & Download)": "官方錦標賽文件（線上瀏覽及下載）",
+        "Click to open in browser or download the three official championship PDF documents directly.": "點擊於瀏覽器開啟或直接下載三份官方錦標賽 PDF 文件。",
+        "11 December, 2026 (Friday) — Departure": "2026 年 12 月 11 日（星期五）— 離澳返程",
+        "11 DECEMBER, 2026 (FRIDAY) — DEPARTURE": "2026 年 12 月 11 日（星期五）— 離澳返程",
+        "DAY 4 • DEPARTURE": "第 4 日 • 離澳返程"
     };
 
     // HTML-level replacements for elements containing rich markup (<strong>, <br>, etc.)
