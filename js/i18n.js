@@ -569,7 +569,9 @@ document.addEventListener('click', function () {
 (function () {
     const RULES_FIX_MAP = {
         "Official Championship Documents (Direct View & Download)": "官方錦標賽文件（線上瀏覽及下載）",
-        "Click to open in browser or download the three official championship PDF documents directly.": "點擊於瀏覽器開啟或直接下載三份官方錦標賽 PDF 文件。"
+        "Click to open in browser or download the three official championship PDF documents directly.": "點擊於瀏覽器開啟或直接下載三份官方錦標賽 PDF 文件。",
+        "Explore the official schedule, real-time group standings, participating nations, Macao Science Center venue guide, and official competition regulations.":
+    "瀏覽官方賽程時間表、即時小組積分榜、參賽國家及地區、澳門科學館場地指南及正式比賽章程。"
     };
 
     function norm(s) {
