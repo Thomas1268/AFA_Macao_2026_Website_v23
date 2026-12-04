@@ -573,7 +573,19 @@ document.addEventListener('click', function () {
         "Official Championship Documents (Direct View & Download)": "官方錦標賽文件（線上瀏覽及下載）",
         "Click to open in browser or download the three official championship PDF documents directly.": "點擊於瀏覽器開啟或直接下載三份官方錦標賽 PDF 文件。",
         "Explore the official schedule, real-time group standings, participating nations, Macao Science Center venue guide, and official competition regulations.":
-    "瀏覽官方賽程時間表、即時小組積分榜、參賽國家及地區、澳門科學館場地指南及正式比賽章程。"
+    "瀏覽官方賽程時間表、即時小組積分榜、參賽國家及地區、澳門科學館場地指南及正式比賽章程。",
+    "Taxi / Car: 9.6 km, approx. 15 minutes.": "的士／私家車：約 9.6 公里，車程約 15 分鐘。",
+        "Public Bus: Take Bus AP1 to Outer Harbour Ferry Terminal stop (M239/1, Lane B), then transfer to Bus 3A (towards Ponte e Horta Terminal), 12, 17S, or 60 to Macau Science Center.": "公共交通巴士：乘搭 AP1 路線巴士至外港碼頭站（M239/1，B 車道），再轉乘 3A（往司打口總站方向）、12、17S 或 60 路線巴士前往澳門科學館。",
+        "Taxi / Car: 6.8 km, approx. 16 minutes.": "的士／私家車：約 6.8 公里，車程約 16 分鐘。",
+        "Public Bus: Take Bus 102 to Outer Harbour Ferry Terminal stop (M239/2, Lane B), then transfer to Bus 3A, 12, 17S, or 60 to Macau Science Center.": "公共交通巴士：乘搭 102 路線巴士至外港碼頭站（M239/2，B 車道），再轉乘 3A、12、17S 或 60 路線巴士前往澳門科學館。",
+        "Taxi / Car: 4.8 km, approx. 12 minutes.": "的士／私家車：約 4.8 公里，車程約 12 分鐘。",
+        "Direct Bus 3A: Board at Portas do Cerco Terminal (Lane E, M1/4) towards Ponte e Horta Terminal directly to Macau Science Center.": "直達巴士 3A：於關閘總站（E 車道，M1/4）乘搭往司打口總站方向路線，直達澳門科學館。",
+        "Direct Bus 17S: Board at Portas do Cerco Terminal (Lane A, M1/18) directly to Macau Science Center.": "直達巴士 17S：於關閘總站（A 車道，M1/18）乘搭路線，直達澳門科學館。",
+        "Taxi / Car: 10.2 km, approx. 15 minutes.": "的士／私家車：約 10.2 公里，車程約 15 分鐘。",
+        "Public Bus Option 1: Take Bus 102 from Hengqin Port (T560/6) to Grand Lisboa Hotel (M69/2), transfer to Bus 3A or 8 to Avenida Dr. Sun Yat-sen / Sands (M259), walk ~458 m.": "公共交通巴士方案 1：由橫琴口岸站（T560/6）乘搭 102 路線巴士至葡京酒店站（M69/2），轉乘 3A 或 8 路線巴士至孫逸仙大馬路／金沙站（M259），步行約 458 公尺。",
+        "Public Bus Option 2: Take Bus 102 to Hotel Presidente (M159), transfer to Bus 12 directly to Macau Science Center stop (M266).": "公共交通巴士方案 2：乘搭 102 路線巴士至總統酒店站（M159），轉乘 12 路線巴士直達澳門科學館站（M266）。",
+        "Teams & Officials": "參賽隊伍及官員",
+        "Regulations & Bulletin": "章程及公告"
     };
 
     function norm(s) {
