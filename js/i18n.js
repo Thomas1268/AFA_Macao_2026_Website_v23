@@ -565,3 +565,40 @@ document.addEventListener('click', function () {
         }
     }, 60);
 });
+
+(function () {
+    const RULES_FIX_MAP = {
+        "Official Championship Documents (Direct View & Download)": "官方錦標賽文件（線上瀏覽及下載）",
+        "Click to open in browser or download the three official championship PDF documents directly.": "點擊於瀏覽器開啟或直接下載三份官方錦標賽 PDF 文件。"
+    };
+
+    function norm(s) {
+        return (s || "").replace(/\s+/g, " ").trim();
+    }
+
+    function runRulesFix() {
+        var lang = "en";
+        try {
+            lang = localStorage.getItem("afa_macao_2026_lang") || "en";
+        } catch (e) {}
+        if (lang !== "zh") return;
+
+        document.querySelectorAll("h3, p").forEach(function (el) {
+            if (el.children.length > 0) return;
+            var t = norm(el.textContent);
+            if (RULES_FIX_MAP[t]) {
+                el.textContent = RULES_FIX_MAP[t];
+            }
+        });
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        setTimeout(runRulesFix, 120);
+    });
+
+    document.addEventListener("click", function (e) {
+        if (e.target.closest(".lang-toggle-btn")) {
+            setTimeout(runRulesFix, 120);
+        }
+    });
+})();
