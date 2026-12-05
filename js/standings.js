@@ -1,5 +1,5 @@
 // Google Apps Script Web App Endpoint for 2026 AFA Macao Live Sync
-const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx4C_GRpFuNeTOVIKMuu48zUWK2pq_zGNfUvgprZCqDVm_D_oA-3TON6DP3hGrmu0bi/exec';
+const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyRVbMpzIbg__X981jSek7YDaXVPLf8ZMJ2gFywV3pAl7tHLFygAsIO2e5jEgUEsSI2nw/exec';
 const CACHE_KEY = 'afa_macao_2026_live_cache_v12';
 
 async function fetchWithRetry(url, retries = 2, delay = 1000) {
