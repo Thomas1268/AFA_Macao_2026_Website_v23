@@ -243,7 +243,8 @@
         "Download PDF ↓": "下載 PDF ↓",
         "Core Guide": "核心規程",
          "Competition Handbook": "賽事手冊",
-
+"FAI Sporting Code Section 4, Volume F9 (Drone Sport) 2026 Edition 2": "FAI 運動規則第 4 節，F9 卷（無人機運動）2026 年第 2 版",
+"FAI Rules and Regulations for Drone Sports": "FAI 無人機運動賽規",
         "Competition Regulations & Participation Guide (2026 Ed. V2)": "競賽規程及參賽指南（2026 年第 2 版）",
         "Effective 24 Nov 2026 (21 pages). Covers event organisation, eligibility, schedule, dual ranking, USD 9,100 cash prizes, accommodation, transport & safety.": "2026 年 11 月 24 日生效（共 21 頁），涵蓋賽事組織、參賽資格、賽程、雙軌排名、9,100 美元獎金、住宿交通及安全守則。",
         "✓ Included in Official Event Package": "✓ 已收錄於官方賽事資料包",
