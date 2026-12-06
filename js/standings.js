@@ -13,7 +13,6 @@ async function fetchWithRetry(url, retries = 2, delay = 1000) {
     }
   }
 }
-
 function cleanValue(val) {
   if (val === undefined || val === null || val === '') return '0';
   const str = String(val).trim();
