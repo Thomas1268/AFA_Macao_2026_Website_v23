@@ -2057,20 +2057,46 @@
 }
 
 /* =========================================================
-   手機版放大首頁主視覺 AFA Logo（.header-logo）
+   同時放大頂部導覽列 AFA Logo 與首頁中間主視覺 AFA Logo
    ========================================================= */
+
+/* 電腦版 / 預設尺寸放大 */
+.brand-logo {
+    height: 54px !important;
+    width: auto !important;
+    max-width: none !important;
+    object-fit: contain !important;
+}
+
+.header-logo {
+    height: 180px !important;
+    width: auto !important;
+    max-width: 340px !important;
+    object-fit: contain !important;
+}
+
+/* 手機版尺寸放大 */
 @media (max-width: 768px) {
+    .brand-logo {
+        height: 46px !important;
+        min-height: 46px !important;
+        width: auto !important;
+        max-width: none !important;
+        flex-shrink: 0 !important;
+        object-fit: contain !important;
+    }
+
     .hero-header-box {
         align-items: center !important;
         text-align: center !important;
     }
 
     .header-logo {
-        height: 120px !important;
-        min-height: 120px !important;
+        height: 150px !important;
+        min-height: 150px !important;
         width: auto !important;
-        max-width: 240px !important;
-        margin: 0 auto 6px auto !important;
+        max-width: 280px !important;
+        margin: 0 auto 10px auto !important;
         display: block !important;
         object-fit: contain !important;
     }
