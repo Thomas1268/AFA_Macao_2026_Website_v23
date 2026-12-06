@@ -242,6 +242,8 @@
         "View PDF ↗": "線上開啟 PDF ↗",
         "Download PDF ↓": "下載 PDF ↓",
         "Core Guide": "核心規程",
+         "Competition Handbook": "賽事手冊",
+
         "Competition Regulations & Participation Guide (2026 Ed. V2)": "競賽規程及參賽指南（2026 年第 2 版）",
         "Effective 24 Nov 2026 (21 pages). Covers event organisation, eligibility, schedule, dual ranking, USD 9,100 cash prizes, accommodation, transport & safety.": "2026 年 11 月 24 日生效（共 21 頁），涵蓋賽事組織、參賽資格、賽程、雙軌排名、9,100 美元獎金、住宿交通及安全守則。",
         "✓ Included in Official Event Package": "✓ 已收錄於官方賽事資料包",
@@ -573,7 +575,7 @@ document.addEventListener('click', function () {
 (function () {
     const RULES_FIX_MAP = {
         "Official Championship Documents (Direct View & Download)": "官方錦標賽文件（線上瀏覽及下載）",
-        "Click to open in browser or download the three official championship PDF documents directly.": "點擊於瀏覽器開啟或直接下載三份官方錦標賽 PDF 文件。",
+        "Click to open in browser or download the four official championship PDF documents directly.": "點擊於瀏覽器開啟或直接下載四份官方錦標賽 PDF 文件。",
         "Explore the official schedule, real-time group standings, participating nations, Macao Science Center venue guide, and official competition regulations.":
     "瀏覽官方賽程時間表、即時小組積分榜、參賽國家及地區、澳門科學館場地指南及正式比賽章程。",
     "Taxi / Car: 9.6 km, approx. 15 minutes.": "的士／私家車：約 9.6 公里，車程約 15 分鐘。",
