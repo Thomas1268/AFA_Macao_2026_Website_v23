@@ -172,11 +172,11 @@
         "Qualification / Notes": "晉級資格 / 備註",
 
         // Teams Page
-        "Delegations (19 Registered Teams • 4 Groups)": "參賽代表團（19 隊 • 4 組）",
+        "Delegations (18 Registered Teams • 4 Groups)": "參賽代表團（18 隊 • 4 組）",
         "Lunch Break": "午休",
         "Official Championship 3rd/2nd/1st place awards, partner acknowledgements, closing addresses & group photo.": "頒發錦標賽冠亞季軍獎盃及獎牌、合作夥伴致謝、閉幕致辭及全體大合照。",
-        "Delegations (19 Registered Teams • 7 Countries / Regions)": "參賽代表團（19 支已報名隊伍 • 7 個國家 / 地區）",
-        "19 registered teams across 7 countries and regions competing in Class F9A-B (3 to 5 registered players per team). Click any delegation card to view its registered teams, or scroll below for the full team and pilot roster.": "來自 7 個國家及地區共 19 支已報名隊伍參加 F9A-B 級別賽事（每隊 3 至 5 名註冊運動員）。點擊任何代表團卡片可查看參賽隊伍，或向下滑動瀏覽完整隊伍及選手名單。",
+        "Delegations (18 Registered Teams • 7 Countries / Regions)": "參賽代表團（18 支已報名隊伍 • 7 個國家 / 地區）",
+        "18 registered teams across 7 countries and regions competing in Class F9A-B (3 to 5 registered players per team). Click any delegation card to view its registered teams, or scroll below for the full team and pilot roster.": "來自 7 個國家及地區共 18 支已報名隊伍參加 F9A-B 級別賽事（每隊 3 至 5 名註冊運動員）。點擊任何代表團卡片可查看參賽隊伍，或向下滑動瀏覽完整隊伍及選手名單。",
         "Official Entry List • Class F9A-B": "官方報名名單 • Class F9A-B",
         "Registered Teams & Pilot Rosters": "已報名參賽隊伍及選手名單",
         "Updated team managers and pilot rosters submitted by each participating delegation. Final match line-ups are locked 30 minutes prior to each team's opening match.": "各參賽代表團提交之最新領隊及選手報名名單；最終出賽陣容將於各隊首場比賽前 30 分鐘鎖定。",
