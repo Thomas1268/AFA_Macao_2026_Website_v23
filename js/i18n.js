@@ -28,11 +28,11 @@
         "View Timeline →": "查看時間表 →",
         "Live Data": "即時數據",
         "Live Match Center 即時積分榜": "即時積分與賽果中心",
-        "Groups A–D draw slots (19 registered teams), live group standings, match timetable, and knockout brackets (QF, SF, Bronze & Final).": "A–D 四組抽籤席位（共 19 支已報名隊伍）、即時小組積分榜、對賽時間表及淘汰賽對陣（八強、四強、季軍戰及決賽）。",
+        "Groups A–D draw slots (18 registered teams), live group standings, match timetable, and knockout brackets (QF, SF, Bronze & Final).": "A–D 四組抽籤席位（共 18 支已報名隊伍）、即時小組積分榜、對賽時間表及淘汰賽對陣（八強、四強、季軍戰及決賽）。",
         "Open Live Center →": "進入即時賽果中心 →",
         "Delegations & Jury": "參賽代表隊與裁判團",
         "Teams 參賽隊伍": "參賽隊伍",
-        "Participating countries and regions overview for the 19 registered teams across 7 countries and regions.": "來自 7 個國家及地區共 19 支已報名隊伍之參賽代表團概覽。",
+        "Participating countries and regions overview for the 18 registered teams across 7 countries and regions.": "來自 7 個國家及地區共 18 支已報名隊伍之參賽代表團概覽。",
         "View Delegations →": "查看參賽代表團 →",
         "Location": "比賽地點",
         "The Venue 場地及交通": "比賽場地及交通",
@@ -140,10 +140,10 @@
 
         // Live Page
         "Live Leaderboard": "即時積分榜",
-        "Live Match Center (19 Teams • 4 Groups)": "即時賽果中心（19 支隊伍 • 4 個小組）",
+        "Live Match Center (18 Teams • 4 Groups)": "即時賽果中心（18 支隊伍 • 4 個小組）",
         "LIVE SYNC": "即時同步",
         "The committee is updating real-time data. If the below items are not syncing, please manually [Refresh] the webpage to fetch the latest results.": "委員會正在更新即時資料。若下方項目未同步，請手動「重新整理」網頁，以取得最新結果。",
-        "▼ Participation Groups (Groups A–D • 19 Registered Teams)": "▼ 參賽組別（A–D 組 • 19 支報名隊伍）",
+        "▼ Participation Groups (Groups A–D • 18 Registered Teams)": "▼ 參賽組別（A–D 組 • 18 支報名隊伍）",
         "GROUP A (Field 1)": "A 組（1 號場）",
         "GROUP B (Field 2)": "B 組（2 號場）",
         "GROUP C (Field 1)": "C 組（1 號場）",
@@ -325,10 +325,10 @@
     const HTML_MAP = {
         "2026 AFA Asia-Pacific<br><span class=\"highlight-text\">Drone Soccer</span> Championship":
             "2026 AFA 亞太區<br><span class=\"highlight-text\">無人機足球</span>錦標賽",
-        "Official Competition: 8–10 December, 2026 (Macao Time, UTC+8)<br>\n                Arrival, Registration &amp; Practice: 7 December, 2026 (09:00–20:00)<br>\n                Category: FAI Class F9A-B <br>\n                Scale: 19 Teams<br>\n                Venue: Convention Centre, Macao Science Center<br>\n                Address: Avenida Dr. Sun Yat-sen, Macao, China":
-            "正式比賽日期：2026 年 12 月 8–10 日（澳門時間 UTC+8）<br>\n                報到、檢錄及官方練習：2026 年 12 月 7 日（09:00–20:00）<br>\n                比賽級別：FAI Class F9A-B<br>\n                賽事規模：19 支參賽隊伍（7 個國家及地區）<br>\n                比賽場地：澳門科學館會議中心<br>\n                場館地址：中國澳門孫逸仙大馬路",
-        "Official Competition: 8–10 December, 2026 (Macao Time, UTC+8)<br>\n                Arrival, Registration &amp; Practice: 7 December, 2026 (09:00–20:00)<br>\n                Category: FAI Class F9A-B <br>\n                Scale: 19 Teams <br>\n                Venue: Convention Centre, Macao Science Center<br>\n                Address: Avenida Dr. Sun Yat-sen, Macao Science Center":
-            "正式比賽日期：2026 年 12 月 8–10 日（澳門時間 UTC+8）<br>\n                報到、檢錄及官方練習：2026 年 12 月 7 日（09:00–20:00）<br>\n                比賽級別：FAI Class F9A-B<br>\n                賽事規模：19 支參賽隊伍（7 個國家及地區）<br>\n                比賽場地：澳門科學館會議中心<br>\n                場館地址：中國澳門孫逸仙大馬路",
+        "Official Competition: 8–10 December, 2026 (Macao Time, UTC+8)<br>\n                Arrival, Registration &amp; Practice: 7 December, 2026 (09:00–20:00)<br>\n                Category: FAI Class F9A-B <br>\n                Scale: 18 Teams<br>\n                Venue: Convention Centre, Macao Science Center<br>\n                Address: Avenida Dr. Sun Yat-sen, Macao, China":
+            "正式比賽日期：2026 年 12 月 8–10 日（澳門時間 UTC+8）<br>\n                報到、檢錄及官方練習：2026 年 12 月 7 日（09:00–20:00）<br>\n                比賽級別：FAI Class F9A-B<br>\n                賽事規模：18 支參賽隊伍（7 個國家及地區）<br>\n                比賽場地：澳門科學館會議中心<br>\n                場館地址：中國澳門孫逸仙大馬路",
+        "Official Competition: 8–10 December, 2026 (Macao Time, UTC+8)<br>\n                Arrival, Registration &amp; Practice: 7 December, 2026 (09:00–20:00)<br>\n                Category: FAI Class F9A-B <br>\n                Scale: 18 Teams <br>\n                Venue: Convention Centre, Macao Science Center<br>\n                Address: Avenida Dr. Sun Yat-sen, Macao Science Center":
+            "正式比賽日期：2026 年 12 月 8–10 日（澳門時間 UTC+8）<br>\n                報到、檢錄及官方練習：2026 年 12 月 7 日（09:00–20:00）<br>\n                比賽級別：FAI Class F9A-B<br>\n                賽事規模：18 支參賽隊伍（7 個國家及地區）<br>\n                比賽場地：澳門科學館會議中心<br>\n                場館地址：中國澳門孫逸仙大馬路",
         "Overall International Ranking cash prizes: Champion <strong>USD 2,400</strong>, Runner-up <strong>USD 1,800</strong>, 3rd <strong>USD 1,200</strong>, 4th <strong>USD 900</strong>, 5th–8th <strong>USD 700/team</strong>, plus AFA Asia-Pacific regional medals &amp; titles.":
             "國際總排名現金獎：冠軍 <strong>2,400 美元</strong>、亞軍 <strong>1,800 美元</strong>、季軍 <strong>1,200 美元</strong>、殿軍 <strong>900 美元</strong>、第 5–8 名 <strong>每隊 700 美元</strong>，並設 AFA 亞太區排名獎牌及榮譽頭銜。",
         "<strong>Airsport Federation of Asia (AFA)</strong><br>亞洲航空運動聯合會":
