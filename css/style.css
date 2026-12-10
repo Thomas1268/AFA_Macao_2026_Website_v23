@@ -2150,10 +2150,8 @@
     text-transform: none !important;
 }
 
-
-
 /* =========================================================
-   淘汰賽對陣圖（Knockout Bracket）樣式
+   淘汰賽對陣圖（Knockout Bracket - Clean Reset）樣式
    ========================================================= */
 .bracket-scroll-wrapper {
     width: 100%;
@@ -2280,44 +2278,6 @@
     flex: 1;
 }
 
-.bracket-score {
-    font-weight: 800;
-    color: #00d2ff;
-}
-
-.bracket-podium-box {
-    margin: 0 10px 10px 10px;
-    padding: 10px 12px;
-    border-radius: 8px;
-    background: rgba(255, 255, 255, 0.03);
-    border: 1px dashed rgba(255, 255, 255, 0.14);
-    font-size: 0.84rem;
-    color: #d1d5db;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-}
-
-.bracket-podium-box.champion-box {
-    border-style: solid;
-    border-color: rgba(74, 222, 128, 0.4);
-    background: rgba(74, 222, 128, 0.06);
-}
-
-@media (max-width: 768px) {
-    #knockout-bracket-section {
-        margin-top: 24px;
-        margin-bottom: 32px;
-    }
-
-    .bracket-board {
-        min-width: 560px;
-    }
-
-    .bracket-tier {
-        padding: 12px;
-    }
-}
 .bracket-win-tag {
     font-size: 0.7rem;
     font-weight: 800;
@@ -2359,4 +2319,38 @@
     color: #38bdf8;
     font-size: 0.76rem;
     margin-left: 4px;
+}
+
+.bracket-podium-box {
+    margin: 0 10px 10px 10px;
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px dashed rgba(255, 255, 255, 0.14);
+    font-size: 0.84rem;
+    color: #d1d5db;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.bracket-podium-box.champion-box {
+    border-style: solid;
+    border-color: rgba(74, 222, 128, 0.4);
+    background: rgba(74, 222, 128, 0.06);
+}
+
+@media (max-width: 768px) {
+    #knockout-bracket-section {
+        margin-top: 24px;
+        margin-bottom: 32px;
+    }
+
+    .bracket-board {
+        min-width: 560px;
+    }
+
+    .bracket-tier {
+        padding: 12px;
+    }
 }
