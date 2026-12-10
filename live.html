@@ -184,6 +184,528 @@
         </div>
 
     </section>
+<!-- KNOCKOUT BRACKET SECTION -->
+<!-- KNOCKOUT BRACKET SECTION (BILINGUAL EN / ZH) -->
+<section id="knockout-bracket-section" class="container" style="margin-top: 36px; margin-bottom: 48px;">
+    <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin-bottom:18px;">
+        <div>
+            <div id="bracket-kicker" style="font-size:0.78rem; letter-spacing:2px; color:#00d2ff; font-weight:700; text-transform:uppercase;">
+                KNOCKOUT STAGE • ELIMINATION BRACKET
+            </div>
+            <h2 id="bracket-main-title" class="section-title" style="margin:4px 0 0 0; text-align:left;">
+                Knockout Bracket (Quarter-Final to Final)
+            </h2>
+        </div>
+        <div id="bracket-pills-row" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <span class="bracket-pill qf">Quarter Final</span>
+            <span class="bracket-pill sf">Semi-Final</span>
+            <span class="bracket-pill bf">Bronze Final</span>
+            <span class="bracket-pill fn">Final</span>
+        </div>
+    </div>
+
+    <div class="bracket-scroll-wrapper">
+        <div id="knockout-bracket-board" class="bracket-board"></div>
+    </div>
+</section>
+
+<script>
+(function () {
+    const I18N_BRACKET = {
+        en: {
+            kicker: "KNOCKOUT STAGE • ELIMINATION BRACKET",
+            mainTitle: "Knockout Bracket (Quarter-Final to Final)",
+            pillQf: "Quarter Final",
+            pillSf: "Semi-Final",
+            pillBf: "Bronze Final",
+            pillFn: "Final",
+            tierQf: "QUARTER FINAL",
+            tierSf: "SEMI-FINAL",
+            tierFinals: "BRONZE FINAL & CHAMPIONSHIP FINAL",
+            winTag: "ADV",
+            advancePrefix: "✅ Advances: ",
+            advancePending: "⏳ Advancement Pending",
+            waitingResult: "~Awaiting Result~",
+            tbd: "~TBD~",
+            champion: "🏆 Championship:",
+            firstRunnerUp: "🥈 1st Running-up:",
+            secondRunnerUp: "🥉 2nd Running-up:",
+            thirdRunnerUp: "4th • 3rd Running-up:"
+        },
+        zh: {
+            kicker: "淘汰賽階段 • 單敗淘汰對陣表",
+            mainTitle: "淘汰賽對陣圖（八強至決賽）",
+            pillQf: "八強賽",
+            pillSf: "準決賽",
+            pillBf: "季軍戰",
+            pillFn: "冠軍決賽",
+            tierQf: "八強賽 QUARTER FINAL",
+            tierSf: "準決賽 SEMI-FINAL",
+            tierFinals: "季軍戰及冠軍決賽 BRONZE FINAL & FINAL",
+            winTag: "晉級",
+            advancePrefix: "✅ 晉級：",
+            advancePending: "⏳ 晉級隊伍待定",
+            waitingResult: "~等待賽果~",
+            tbd: "~待定~",
+            champion: "🏆 冠軍（Championship）：",
+            firstRunnerUp: "🥈 亞軍（1st Running-up）：",
+            secondRunnerUp: "🥉 季軍（2nd Running-up）：",
+            thirdRunnerUp: "殿軍（3rd Running-up）："
+        }
+    };
+
+    const FALLBACK_BRACKET = {
+        final: {
+            title: "Final • Group X",
+            champion: "China Team 4",
+            runnerUp: "China Team 2",
+            matches: [
+                { code: "X1", teamA: "China Team 2", scoreA: "", winner: false },
+                { code: "X2", teamB: "China Team 4", scoreB: "", winner: true }
+            ]
+        },
+        bronze: {
+            title: "Bronze Final • Group W",
+            third: "China Team 3",
+            fourth: "Chinese Taipei Team 1",
+            matches: [
+                { code: "W1", teamA: "China Team 3", scoreA: "", winner: true },
+                { code: "W2", teamB: "Chinese Taipei Team 1", scoreB: "", winner: false }
+            ]
+        },
+        semis: [
+            {
+                group: "Group U",
+                advancedTeam: "China Team 2",
+                advancesTo: "Final (Group X)",
+                slots: [
+                    { code: "U1", team: "China Team 3", score: "", winner: false },
+                    { code: "U2", team: "China Team 2", score: "", winner: true }
+                ]
+            },
+            {
+                group: "Group V",
+                advancedTeam: "China Team 4",
+                advancesTo: "Final (Group X)",
+                slots: [
+                    { code: "V1", team: "Chinese Taipei Team 1", score: "", winner: false },
+                    { code: "V2", team: "China Team 4", score: "", winner: true }
+                ]
+            }
+        ],
+        quarters: [
+            {
+                group: "Group Q",
+                advancedTeam: "China Team 3",
+                advancesTo: "Semi-Final (Group U)",
+                slots: [
+                    { code: "Q1", team: "China Team 3", score: "", winner: true },
+                    { code: "Q2", team: "South Korea Team 2", score: "", winner: false }
+                ]
+            },
+            {
+                group: "Group R",
+                advancedTeam: "China Team 2",
+                advancesTo: "Semi-Final (Group U)",
+                slots: [
+                    { code: "R1", team: "Hong Kong, China Team 1", score: "", winner: false },
+                    { code: "R2", team: "China Team 2", score: "", winner: true }
+                ]
+            },
+            {
+                group: "Group S",
+                advancedTeam: "Chinese Taipei Team 1",
+                advancesTo: "Semi-Final (Group V)",
+                slots: [
+                    { code: "S1", team: "Chinese Taipei Team 2", score: "", winner: false },
+                    { code: "S2", team: "Chinese Taipei Team 1", score: "", winner: true }
+                ]
+            },
+            {
+                group: "Group T",
+                advancedTeam: "China Team 4",
+                advancesTo: "Semi-Final (Group V)",
+                slots: [
+                    { code: "T1", team: "Hong Kong, China Team 2", score: "", winner: false },
+                    { code: "T2", team: "China Team 4", score: "", winner: true }
+                ]
+            }
+        ]
+    };
+
+    let lastBracketPayload = null;
+
+    function getCurrentLang() {
+        try {
+            return localStorage.getItem("afa_macao_2026_lang") === "zh" ? "zh" : "en";
+        } catch (e) {
+            return "en";
+        }
+    }
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function renderSlot(slot, accentClass, t) {
+        const teamText = (slot.team && String(slot.team).trim()) || t.waitingResult;
+        const scoreHtml = (slot.score !== undefined && slot.score !== null && String(slot.score).trim() !== "")
+            ? `<span class="bracket-score">${escapeHtml(slot.score)}</span>`
+            : "";
+        const badgeHtml = slot.winner
+            ? `<span class="bracket-win-tag">${escapeHtml(t.winTag)}</span>`
+            : "";
+        return `
+            <div class="bracket-slot ${slot.winner ? "is-winner" : ""}">
+                <span class="bracket-code ${accentClass}">${escapeHtml(slot.code || "")}</span>
+                <span class="bracket-team">${escapeHtml(teamText)}</span>
+                ${badgeHtml}
+                ${scoreHtml}
+            </div>
+        `;
+    }
+
+    function renderGroupCard(grp, accentClass, borderClass, t) {
+        const advTeam = (grp.advancedTeam && String(grp.advancedTeam).trim()) || "";
+        const advTarget = (grp.advancesTo && String(grp.advancesTo).trim()) || "";
+        const footerHtml = advTeam
+            ? `
+                <div class="bracket-advance-footer">
+                    <span class="advance-label">${escapeHtml(t.advancePrefix)}</span>
+                    <strong class="advance-team">${escapeHtml(advTeam)}</strong>
+                    ${advTarget ? `<span class="advance-target">→ ${escapeHtml(advTarget)}</span>` : ""}
+                </div>
+            `
+            : `<div class="bracket-advance-footer is-pending">${escapeHtml(t.advancePending)}</div>`;
+
+        return `
+            <div class="bracket-card ${borderClass}">
+                <div class="bracket-card-header">${escapeHtml(grp.group)}</div>
+                <div class="bracket-slots">
+                    ${(grp.slots || []).map(s => renderSlot(s, accentClass, t)).join("")}
+                </div>
+                ${footerHtml}
+            </div>
+        `;
+    }
+
+    function renderKnockoutBracket(payload) {
+        if (payload !== undefined) {
+            lastBracketPayload = payload;
+        }
+        const board = document.getElementById("knockout-bracket-board");
+        if (!board) return;
+
+        const lang = getCurrentLang();
+        const t = I18N_BRACKET[lang];
+
+        const kickerEl = document.getElementById("bracket-kicker");
+        const titleEl = document.getElementById("bracket-main-title");
+        const pillsEl = document.getElementById("bracket-pills-row");
+        if (kickerEl) kickerEl.textContent = t.kicker;
+        if (titleEl) titleEl.textContent = t.mainTitle;
+        if (pillsEl) {
+            pillsEl.innerHTML = `
+                <span class="bracket-pill qf">${escapeHtml(t.pillQf)}</span>
+                <span class="bracket-pill sf">${escapeHtml(t.pillSf)}</span>
+                <span class="bracket-pill bf">${escapeHtml(t.pillBf)}</span>
+                <span class="bracket-pill fn">${escapeHtml(t.pillFn)}</span>
+            `;
+        }
+
+        const data = (lastBracketPayload && lastBracketPayload.bracket) ? lastBracketPayload.bracket : FALLBACK_BRACKET;
+        const qfHtml = (data.quarters || FALLBACK_BRACKET.quarters)
+            .map(grp => renderGroupCard(grp, "code-qf", "qf-border", t)).join("");
+
+        const sfHtml = (data.semis || FALLBACK_BRACKET.semis)
+            .map(grp => renderGroupCard(grp, "code-sf", "sf-border", t)).join("");
+
+        const bf = data.bronze || FALLBACK_BRACKET.bronze;
+        const fn = data.final || FALLBACK_BRACKET.final;
+
+        board.innerHTML = `
+            <div class="bracket-tier">
+                <div class="bracket-tier-label qf">${escapeHtml(t.tierQf)}</div>
+                <div class="bracket-grid-4">${qfHtml}</div>
+            </div>
+
+            <div class="bracket-connector-row"><span>▼</span><span>▼</span></div>
+
+            <div class="bracket-tier">
+                <div class="bracket-tier-label sf">${escapeHtml(t.tierSf)}</div>
+                <div class="bracket-grid-2">${sfHtml}</div>
+            </div>
+
+            <div class="bracket-connector-row"><span>▼</span><span>▼</span></div>
+
+            <div class="bracket-tier">
+                <div class="bracket-tier-label finals">${escapeHtml(t.tierFinals)}</div>
+                <div class="bracket-grid-2">
+                    <div class="bracket-card bf-border">
+                        <div class="bracket-card-header">${escapeHtml(bf.title || "Bronze Final • Group W")}</div>
+                        <div class="bracket-slots">
+                            ${(bf.matches || []).map(m => renderSlot({
+                                code: m.code,
+                                team: m.teamA || m.teamB,
+                                score: m.scoreA || m.scoreB,
+                                winner: m.winner
+                            }, "code-bf", t)).join("")}
+                        </div>
+                        <div class="bracket-podium-box">
+                            <div>${escapeHtml(t.secondRunnerUp)} <strong>${escapeHtml(bf.third || t.tbd)}</strong></div>
+                            <div>${escapeHtml(t.thirdRunnerUp)} <strong>${escapeHtml(bf.fourth || t.tbd)}</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="bracket-card fn-border">
+                        <div class="bracket-card-header">${escapeHtml(fn.title || "Final • Group X")}</div>
+                        <div class="bracket-slots">
+                            ${(fn.matches || []).map(m => renderSlot({
+                                code: m.code,
+                                team: m.teamA || m.teamB,
+                                score: m.scoreA || m.scoreB,
+                                winner: m.winner
+                            }, "code-fn", t)).join("")}
+                        </div>
+                        <div class="bracket-podium-box champion-box">
+                            <div>${escapeHtml(t.champion)} <strong>${escapeHtml(fn.champion || t.tbd)}</strong></div>
+                            <div>${escapeHtml(t.firstRunnerUp)} <strong>${escapeHtml(fn.runnerUp || t.tbd)}</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        renderKnockoutBracket(null);
+    });
+
+    document.addEventListener("click", function (e) {
+        if (e.target.closest(".lang-toggle-btn")) {
+            setTimeout(function () {
+                renderKnockoutBracket();
+            }, 60);
+        }
+    });
+
+    window.renderKnockoutBracket = renderKnockoutBracket;
+})();
+</script>
+
+<script>
+(function () {
+    const FALLBACK_BRACKET = {
+        final: {
+            title: "Final • Group X",
+            champion: "China Team 4",
+            runnerUp: "China Team 2",
+            advanceLabel: "冠軍：China Team 4",
+            matches: [
+                { code: "X1", teamA: "China Team 2", scoreA: "", winner: false },
+                { code: "X2", teamB: "China Team 4", scoreB: "", winner: true }
+            ]
+        },
+        bronze: {
+            title: "Bronze Final • Group W",
+            third: "China Team 3",
+            fourth: "Chinese Taipei Team 1",
+            advanceLabel: "季軍：China Team 3",
+            matches: [
+                { code: "W1", teamA: "China Team 3", scoreA: "", winner: true },
+                { code: "W2", teamB: "Chinese Taipei Team 1", scoreB: "", winner: false }
+            ]
+        },
+        semis: [
+            {
+                group: "Group U",
+                advancedTeam: "China Team 2",
+                advancesTo: "Final (Group X)",
+                slots: [
+                    { code: "U1", team: "China Team 3", score: "", winner: false },
+                    { code: "U2", team: "China Team 2", score: "", winner: true }
+                ]
+            },
+            {
+                group: "Group V",
+                advancedTeam: "China Team 4",
+                advancesTo: "Final (Group X)",
+                slots: [
+                    { code: "V1", team: "Chinese Taipei Team 1", score: "", winner: false },
+                    { code: "V2", team: "China Team 4", score: "", winner: true }
+                ]
+            }
+        ],
+        quarters: [
+            {
+                group: "Group Q",
+                advancedTeam: "China Team 3",
+                advancesTo: "Semi-Final (Group U)",
+                slots: [
+                    { code: "Q1", team: "China Team 3", score: "", winner: true },
+                    { code: "Q2", team: "South Korea Team 2", score: "", winner: false }
+                ]
+            },
+            {
+                group: "Group R",
+                advancedTeam: "China Team 2",
+                advancesTo: "Semi-Final (Group U)",
+                slots: [
+                    { code: "R1", team: "Hong Kong, China Team 1", score: "", winner: false },
+                    { code: "R2", team: "China Team 2", score: "", winner: true }
+                ]
+            },
+            {
+                group: "Group S",
+                advancedTeam: "Chinese Taipei Team 1",
+                advancesTo: "Semi-Final (Group V)",
+                slots: [
+                    { code: "S1", team: "Chinese Taipei Team 2", score: "", winner: false },
+                    { code: "S2", team: "Chinese Taipei Team 1", score: "", winner: true }
+                ]
+            },
+            {
+                group: "Group T",
+                advancedTeam: "China Team 4",
+                advancesTo: "Semi-Final (Group V)",
+                slots: [
+                    { code: "T1", team: "Hong Kong, China Team 2", score: "", winner: false },
+                    { code: "T2", team: "China Team 4", score: "", winner: true }
+                ]
+            }
+        ]
+    };
+
+    function escapeHtml(str) {
+        return String(str ?? "")
+            .replace(/&/g, "&amp;")
+            .replace(/</g, "&lt;")
+            .replace(/>/g, "&gt;")
+            .replace(/"/g, "&quot;");
+    }
+
+    function renderSlot(slot, accentClass) {
+        const teamText = (slot.team && String(slot.team).trim()) || "~等待賽果~";
+        const scoreHtml = (slot.score !== undefined && slot.score !== null && String(slot.score).trim() !== "")
+            ? `<span class="bracket-score">${escapeHtml(slot.score)}</span>`
+            : "";
+        const badgeHtml = slot.winner
+            ? `<span class="bracket-win-tag">晉級</span>`
+            : "";
+        return `
+            <div class="bracket-slot ${slot.winner ? "is-winner" : ""}">
+                <span class="bracket-code ${accentClass}">${escapeHtml(slot.code || "")}</span>
+                <span class="bracket-team">${escapeHtml(teamText)}</span>
+                ${badgeHtml}
+                ${scoreHtml}
+            </div>
+        `;
+    }
+
+    function renderGroupCard(grp, accentClass, borderClass) {
+        const advTeam = (grp.advancedTeam && String(grp.advancedTeam).trim()) || "";
+        const advTarget = (grp.advancesTo && String(grp.advancesTo).trim()) || "";
+        const footerHtml = advTeam
+            ? `
+                <div class="bracket-advance-footer">
+                    <span class="advance-label">✅ 晉級：</span>
+                    <strong class="advance-team">${escapeHtml(advTeam)}</strong>
+                    ${advTarget ? `<span class="advance-target">→ ${escapeHtml(advTarget)}</span>` : ""}
+                </div>
+            `
+            : `<div class="bracket-advance-footer is-pending">⏳ 晉級隊伍待定</div>`;
+
+        return `
+            <div class="bracket-card ${borderClass}">
+                <div class="bracket-card-header">${escapeHtml(grp.group)}</div>
+                <div class="bracket-slots">
+                    ${(grp.slots || []).map(s => renderSlot(s, accentClass)).join("")}
+                </div>
+                ${footerHtml}
+            </div>
+        `;
+    }
+
+    function renderKnockoutBracket(payload) {
+        const board = document.getElementById("knockout-bracket-board");
+        if (!board) return;
+
+        const data = (payload && payload.bracket) ? payload.bracket : FALLBACK_BRACKET;
+        const qfHtml = (data.quarters || FALLBACK_BRACKET.quarters)
+            .map(grp => renderGroupCard(grp, "code-qf", "qf-border")).join("");
+
+        const sfHtml = (data.semis || FALLBACK_BRACKET.semis)
+            .map(grp => renderGroupCard(grp, "code-sf", "sf-border")).join("");
+
+        const bf = data.bronze || FALLBACK_BRACKET.bronze;
+        const fn = data.final || FALLBACK_BRACKET.final;
+
+        board.innerHTML = `
+            <div class="bracket-tier">
+                <div class="bracket-tier-label qf">QUARTER FINAL</div>
+                <div class="bracket-grid-4">${qfHtml}</div>
+            </div>
+
+            <div class="bracket-connector-row"><span>▼</span><span>▼</span></div>
+
+            <div class="bracket-tier">
+                <div class="bracket-tier-label sf">SEMI-FINAL</div>
+                <div class="bracket-grid-2">${sfHtml}</div>
+            </div>
+
+            <div class="bracket-connector-row"><span>▼</span><span>▼</span></div>
+
+            <div class="bracket-tier">
+                <div class="bracket-tier-label finals">BRONZE FINAL &amp; CHAMPIONSHIP FINAL</div>
+                <div class="bracket-grid-2">
+                    <div class="bracket-card bf-border">
+                        <div class="bracket-card-header">${escapeHtml(bf.title || "Bronze Final • Group W")}</div>
+                        <div class="bracket-slots">
+                            ${(bf.matches || []).map(m => renderSlot({
+                                code: m.code,
+                                team: m.teamA || m.teamB,
+                                score: m.scoreA || m.scoreB,
+                                winner: m.winner
+                            }, "code-bf")).join("")}
+                        </div>
+                        <div class="bracket-podium-box">
+                            <div>🥉 3rd Running-up：<strong>${escapeHtml(bf.third || "~待定~")}</strong></div>
+                            <div>2nd Running-up：<strong>${escapeHtml(bf.fourth || "~待定~")}</strong></div>
+                        </div>
+                    </div>
+
+                    <div class="bracket-card fn-border">
+                        <div class="bracket-card-header">${escapeHtml(fn.title || "Final • Group X")}</div>
+                        <div class="bracket-slots">
+                            ${(fn.matches || []).map(m => renderSlot({
+                                code: m.code,
+                                team: m.teamA || m.teamB,
+                                score: m.scoreA || m.scoreB,
+                                winner: m.winner
+                            }, "code-fn")).join("")}
+                        </div>
+                        <div class="bracket-podium-box champion-box">
+                            <div>🏆 Championship：<strong>${escapeHtml(fn.champion || "~待定~")}</strong></div>
+                            <div>🥈 1st Running-up：<strong>${escapeHtml(fn.runnerUp || "~待定~")}</strong></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        `;
+    }
+
+    document.addEventListener("DOMContentLoaded", function () {
+        renderKnockoutBracket(null);
+    });
+
+    window.renderKnockoutBracket = renderKnockoutBracket;
+})();
+</script>
+
 
 <!-- Footer Section -->
     <footer style="background-color: #121212; border-top: 1px solid #222222; padding: 60px 20px 20px; color: #ffffff; font-family: sans-serif; position: relative; z-index: 10000;">
